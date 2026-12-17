@@ -94,7 +94,6 @@
     <div class="wrap hero-content">
       <div class="hero-top">
         <span class="pill-tag">BARBERÍA Y PELUQUERÍA DE CABALLEROS · AVILÉS</span>
-        <span class="pill-press">MENCIONADO EN AVILÉS SECRETA</span>
       </div>
 
       <div class="hero-main">
@@ -277,10 +276,10 @@
           </div>
 
           <div class="hito-card">
-            <span class="hito-num">Prensa</span>
+            <span class="hito-num">Estilo</span>
             <div>
-              <h3>Reportaje en Avilés Secreta</h3>
-              <p>Reconocimiento local que refleja el espíritu cercano y auténtico del Camerino.</p>
+              <h3>Atención cercana y sin prisas</h3>
+              <p>Trato directo y personalizado en un espacio pensado para sentirte como en casa.</p>
             </div>
           </div>
         </div>
@@ -453,7 +452,7 @@
     <div class="footer-marca">
       <strong>El Camerino de Jon</strong>
       <span>Avenida de la Constitución, 24, 33402 Avilés, Asturias · Tel / WhatsApp: <a href="tel:+34635528435">+34 635 52 84 35</a></span>
-      <span class="footer-prensa">Destacado en <strong>Avilés Secreta</strong> · Barbería y peluquería de caballeros en Avilés</span>
+      <span class="footer-sub">Barbería y peluquería de caballeros en Avilés</span>
     </div>
 
     <div class="footer-enlaces">
@@ -463,16 +462,6 @@
     </div>
   </div>
 </footer>
-
-<!-- BOTÓN FLOTANTE DIRECTO DE WHATSAPP Y LLAMADA EN MÓVIL -->
-<div class="float-cita" role="region" aria-label="Reserva rápida por WhatsApp o teléfono">
-  <a class="float-btn float-wa" href="https://wa.me/34635528435?text=Hola%20Jon%2C%20me%20gustar%C3%ADa%20pedir%20cita%20en%20El%20Camerino%20de%20Jon" target="_blank" rel="noopener" aria-label="Pedir cita por WhatsApp">
-    WhatsApp · Cita
-  </a>
-  <a class="float-btn float-tel" href="tel:+34635528435" aria-label="Llamar al 635 52 84 35">
-    Llamar
-  </a>
-</div>
 
 <script>
   // Cambio de tema claro / oscuro
@@ -519,16 +508,21 @@
   });
 
   // Aparición suave al scroll
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
 
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    revealEls.forEach(el => observer.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('visible'));
+  }
 </script>
 
 </body>
